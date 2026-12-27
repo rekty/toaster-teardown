@@ -19,7 +19,7 @@
             layer: 0,
             where: "Top of the shell",
             what: "The openings in the top plate, sized for a slice of bread. A two-slice toaster has two; larger ones have four or more.",
-            does: "They let bread in and let the toast rise out when it is done. They also keep fingers from reaching the heating elements.",
+            does: "They let bread in and let the toast rise out when it is done.",
             why: "A slot is wider than the bread is thick, so the slice can move up and down without touching the hot wires.",
         },
         {
@@ -103,12 +103,7 @@
         "Crumb tray out. You have opened the whole toaster.",
     ];
 
-    const NEXT_LABEL = [
-        "Take it apart",
-        "Lift off the shell",
-        "Take out the carriage",
-        "Slide out the crumb tray",
-    ];
+    const NEXT_LABEL = ["Take it apart", "Take out the carriage", "Slide out the crumb tray"];
 
     const CHIPS = [
         "Why doesn't the wire melt?",
@@ -140,7 +135,7 @@
             button.setAttribute("aria-current", active ? "step" : "false");
         }
         $("next").hidden = stage === 3;
-        $("next").textContent = NEXT_LABEL[stage];
+        $("next").textContent = NEXT_LABEL[stage] || "";
         $("reset").hidden = stage === 0;
         if (announce) $("stage-status").textContent = STAGE_STATUS[stage];
         syncExposed();
